@@ -26,6 +26,15 @@ class World:
 
         return creatures
 
+    def get_food(self):
+        food = []
+
+        for obj in self.objects:
+            if obj.object_type == "food":
+                food.append(obj)
+
+        return food
+
     def add_creature(self, creature, object_type, radius=5):
         obj = WorldObject(creature, object_type, radius)
         self.add_object(obj)

@@ -18,7 +18,6 @@ screen.tracer(0)
 ### Init world object ###
 world_sim = world.World()
 
-
 ### Num Rays ###
 num_rays = 10
 
@@ -67,16 +66,8 @@ for amount_of_food in range(foods.max_food):
     food_x = random.randint(-390, 390)
     food_y = random.randint(-290, 290)
 
-    food = foods.Food.generate_food(food_x, food_y, world_sim, world)
+    food = foods.Food.generate_food(food_x, food_y, world_sim=world_sim, is_ripe=True)
 
-
-    food_obj = world.WorldObject(
-        food,
-        "food",
-        3
-    )
-
-    world_sim.add_object(food_obj)
 
 
 ### Ray casting settings ###
@@ -153,7 +144,6 @@ while True:
                 owner=creature_obj
             )
 
-
             ### Draw ray ###
             if draw_rays_on:
                 ray.draw_ray(single_ray)
@@ -178,8 +168,9 @@ while True:
         ################################################################
 
         if creature.energy >= 75:
-
-            creature.reproduce()
+            ### TEMP CREATURE MAX - KEEP FROM SLOWING SIM DOWN ###
+            if len(world_sim.get_creatures()) < 30:
+                creature.reproduce()
 
 
         ################################################################
@@ -195,6 +186,8 @@ while True:
 
 
         for food_obj in food_objects:
+            if not food_obj.obj.ripe:
+                continue
 
             creature.eat(
                 food_obj.obj.energy
@@ -214,6 +207,18 @@ while True:
             world_sim.remove_object(creature_obj)
 
             creature.ray.clear_ray()
+
+    ################################################################
+    # FOOD_GROWTH
+    ################################################################
+    for food_obj in world_sim.get_food():
+        food_obj.obj.grow()
+
+    if len(world_sim.get_food()) < 29:
+        food_x = random.randint(-390, 390)
+        food_y = random.randint(-290, 290)
+
+        food = foods.Food.generate_food(food_x, food_y,  world_sim=world_sim, is_ripe=False,)
 
     # elapsed = time.perf_counter() - start_time
 

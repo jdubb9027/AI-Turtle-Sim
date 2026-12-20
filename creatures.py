@@ -107,6 +107,8 @@ class Creature:
         missing_energy = 100 - self.energy
         self.energy = min(self.energy + food_energy, 100)
 
+        
+
         if missing_energy >= food_energy:
             return
 
