@@ -3,7 +3,7 @@ import random
 import turtle
 import rays
 import time
-from brain import HardCodedBrain
+from brain import HardCodedBrain, NeuralBrain
 
 MAX_TURN = 5     # degrees per frame at full turn output
 MAX_SPEED = 3    # distance per frame at full speed output
@@ -31,7 +31,7 @@ class Creature:
 
         self.ray.add_ray(num_rays)
 
-        self.brain = brain if brain is not None else HardCodedBrain(num_rays)
+        self.brain = brain if brain is not None else NeuralBrain(num_rays)
 
     def get_heading(self):
         return self.turtle.heading()

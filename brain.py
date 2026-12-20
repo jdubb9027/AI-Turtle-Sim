@@ -1,3 +1,6 @@
+import random
+import math
+
 """Brains decide what a creature does each frame.
 
 A brain is any object with two methods:
@@ -29,11 +32,12 @@ speed:
      1 = full speed
 """
 
-
 def num_inputs(num_rays):
     """How many numbers a brain receives for a creature with num_rays rays."""
     return 3 * num_rays + 1
 
+def sigmoid(x):
+    return 1 / (1 + math.exp(-x))
 
 class Brain:
     def think(self, inputs):
@@ -41,6 +45,76 @@ class Brain:
 
     def copy(self):
         raise NotImplementedError
+
+class NeuralBrain(Brain):
+    def __init__(self, num_of_rays):
+        self.num_of_rays = num_of_rays
+        self.num_inputs = num_inputs(self.num_of_rays)
+        self.neuron_weights = {
+            "turn": [],
+            "speed": []
+        }
+
+        self.bias = {
+            "turn": random.uniform(-1, 1),
+            "speed": random.uniform(-1, 1)
+        }
+
+        for _ in range(self.num_inputs):
+            self.neuron_weights["turn"].append(random.uniform(-1, 1))
+            self.neuron_weights["speed"].append(random.uniform(-1, 1))
+
+
+    def compute_neuron(self, input_list, weight_list, bias):
+        # Multiply each input by its weight   (your zip comprehension)
+        results = [neuron_input * weight for neuron_input, weight in zip(input_list, weight_list)]
+        
+        # Add them all up                      (sum)
+        sum_of_results = sum(results)
+
+        # Add the bias ONCE
+        sum_of_results += bias
+
+        # Return the total
+        return sum_of_results
+    
+    def think(self, inputs):
+        turn_total = self.compute_neuron(inputs, self.neuron_weights["turn"], self.bias["turn"])
+        speed_total = self.compute_neuron(inputs, self.neuron_weights["speed"], self.bias["speed"])
+
+        return (math.tanh(turn_total), sigmoid(speed_total))
+
+    def mutate(self):
+        for neuron in ["turn", "speed"]:
+            weights = self.neuron_weights[neuron]
+            bias = self.bias[neuron]
+
+            for i in range(len(weights)):
+                if random.random() < 0.1:
+                    weights[i] = weights[i] + random.gauss(0, 0.2)
+            
+            if random.random() < 0.1:
+                bias = bias + random.gauss(0, 0.2)
+
+    def copy(self):
+        # 1. Make a new brain. (It gets random weights for now; we'll overwrite them.)
+        baby = NeuralBrain(self.num_of_rays)
+
+        # 2. Give the baby its OWN copies of the parent's weight lists.
+        baby.neuron_weights = {
+            "turn":  self.neuron_weights["turn"].copy(),
+            "speed": self.neuron_weights["speed"].copy()
+        }
+
+        baby.bias = {
+            "turn":  self.bias["turn"],
+            "speed": self.bias["speed"]
+        }
+
+        # 3. Mutate the baby a little.
+        baby.mutate()
+
+        return baby
 
 
 class HardCodedBrain(Brain):
