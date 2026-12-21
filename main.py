@@ -169,8 +169,8 @@ while True:
 
         if creature.energy >= 75:
             ### TEMP CREATURE MAX - KEEP FROM SLOWING SIM DOWN ###
-            if len(world_sim.get_creatures()) < 30:
-                creature.reproduce()
+            # if len(world_sim.get_creatures()) < 30:
+            creature.reproduce()
 
 
         ################################################################
