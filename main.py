@@ -4,6 +4,7 @@ import time
 import world
 import creatures
 import foods
+import viewer
 
 
 ### Creates the Screen ###
@@ -14,12 +15,14 @@ screen.setup(width=800, height=600)
 
 screen.tracer(0)
 
-
 ### Init world object ###
 world_sim = world.World()
 
 ### Num Rays ###
 num_rays = 10
+
+### Viewer Init for Brain ###
+view = viewer.Viewer(num_rays)
 
 ### Draw Ray Control ###
 draw_rays_on = False
@@ -219,6 +222,8 @@ while True:
         food_y = random.randint(-290, 290)
 
         food = foods.Food.generate_food(food_x, food_y,  world_sim=world_sim, is_ripe=False,)
+
+    view.show_thinking(blue_creature.brain)
 
     # elapsed = time.perf_counter() - start_time
 

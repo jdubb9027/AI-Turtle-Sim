@@ -49,6 +49,7 @@ class Brain:
 class NeuralBrain(Brain):
     def __init__(self, num_of_rays):
         self.num_of_rays = num_of_rays
+        self.last_inputs = []
         self.num_inputs = num_inputs(self.num_of_rays)
         self.neuron_weights = {
             "turn": [],
@@ -68,7 +69,7 @@ class NeuralBrain(Brain):
     def compute_neuron(self, input_list, weight_list, bias):
         # Multiply each input by its weight   (your zip comprehension)
         results = [neuron_input * weight for neuron_input, weight in zip(input_list, weight_list)]
-        
+
         # Add them all up                      (sum)
         sum_of_results = sum(results)
 
@@ -79,6 +80,7 @@ class NeuralBrain(Brain):
         return sum_of_results
     
     def think(self, inputs):
+        self.last_inputs = inputs
         turn_total = self.compute_neuron(inputs, self.neuron_weights["turn"], self.bias["turn"])
         speed_total = self.compute_neuron(inputs, self.neuron_weights["speed"], self.bias["speed"])
 
@@ -115,6 +117,12 @@ class NeuralBrain(Brain):
         baby.mutate()
 
         return baby
+
+    def contributions(self, neuron):
+        # one number per input: input * weight
+        results = [neuron_input * weight for neuron_input, weight in zip(self.last_inputs, self.neuron_weights[neuron])]
+
+        return results
 
 
 class HardCodedBrain(Brain):
