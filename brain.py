@@ -91,6 +91,7 @@ class NeuralBrain(Brain):
         for neuron in OUTPUT_NEURONS:
             weights = self.neuron_weights[neuron]
             bias = self.bias[neuron]
+            self.bias[neuron] = bias
 
             for i in range(len(weights)):
                 if random.random() < 0.1:

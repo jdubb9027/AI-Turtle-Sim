@@ -23,7 +23,7 @@ class Viewer:
             offset = i * self.spacing
 
             in_oval = self.canvas.create_oval((self.x_axis - self.rad), ((self.y_axis + offset) - self.rad), (self.x_axis + self.rad),
-                                               ((self.y_axis + offset) + self.rad), fill="light gray")
+                                               ((self.y_axis + offset) + self.rad), fill="gray")
 
             self.in_oval_ids.append(in_oval)
 
@@ -31,7 +31,7 @@ class Viewer:
             offset = j * (self.spacing * 10)
 
             out_oval = self.canvas.create_oval((680 - self.x_axis) - self.rad * 2, ((1000/2 - 200) + offset) - self.rad * 2, (680 - self.x_axis) + self.rad * 2,
-                                                ((1000/2 - 200) +  offset) + self.rad * 2, fill="light gray")
+                                                ((1000/2 - 200) +  offset) + self.rad * 2, fill="gray")
 
             self.out_oval_ids.append(out_oval)
 
