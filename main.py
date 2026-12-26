@@ -64,7 +64,7 @@ world_sim.add_creature(
 
 
 ### Food ###
-for amount_of_food in range(foods.max_food):
+for amount_of_food in range(foods.MAX_FOOD):
 
     food_x = random.randint(-390, 390)
     food_y = random.randint(-290, 290)

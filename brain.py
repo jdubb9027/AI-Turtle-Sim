@@ -31,6 +31,7 @@ speed:
      0 = stopped
      1 = full speed
 """
+OUTPUT_NEURONS = ["turn", "speed"]
 
 def num_inputs(num_rays):
     """How many numbers a brain receives for a creature with num_rays rays."""
@@ -87,7 +88,7 @@ class NeuralBrain(Brain):
         return (math.tanh(turn_total), sigmoid(speed_total))
 
     def mutate(self):
-        for neuron in ["turn", "speed"]:
+        for neuron in OUTPUT_NEURONS:
             weights = self.neuron_weights[neuron]
             bias = self.bias[neuron]
 

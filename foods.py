@@ -1,7 +1,7 @@
 import turtle
 import world
 
-max_food = 30
+MAX_FOOD = 30
 class Food:
     def __init__(self, food_x, food_y, plant_color="green", ripe_size=0.3, energy=35, frames_to_ripen=600, ripe=False,):
         self.turtle = turtle.Turtle()
