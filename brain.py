@@ -91,7 +91,6 @@ class NeuralBrain(Brain):
         for neuron in OUTPUT_NEURONS:
             weights = self.neuron_weights[neuron]
             bias = self.bias[neuron]
-            self.bias[neuron] = bias
 
             for i in range(len(weights)):
                 if random.random() < 0.1:
@@ -99,6 +98,8 @@ class NeuralBrain(Brain):
             
             if random.random() < 0.1:
                 bias = bias + random.gauss(0, 0.2)
+                self.bias[neuron] = bias
+
 
     def copy(self):
         # 1. Make a new brain. (It gets random weights for now; we'll overwrite them.)
